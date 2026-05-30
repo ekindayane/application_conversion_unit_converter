@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout de l'écran d'accueil
+    Barre de recherche en haut, grille 2 colonnes de catégories
+ -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/fond_clair">
+    <!--  En-tête : titre + boutons profil et paramètres  -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/enTete"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/boutonProfil"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!--  Titre principal  -->
+            <TextView
+                android:id="@+id/titrePrincipal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Convertisseur"
+                android:textColor="@color/texte_principal"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:letterSpacing="-0.02" />
+
+            <!--  Sous-titre  -->
+            <TextView
+                android:id="@+id/sousTitre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/sous_titre_accueil"
+                android:textColor="@color/texte_secondaire"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!--  Bouton Profil  -->
+        <ImageButton
+            android:id="@+id/boutonProfil"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/fond_boutton_rond"
+            android:contentDescription="Profil"
+            android:padding="10dp"
+            android:src="@drawable/ic_person"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/boutonParametres"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/gris_600" />
+
+        <!--  Bouton Paramètres  -->
+        <ImageButton
+            android:id="@+id/boutonParametres"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/fond_boutton_rond"
+            android:contentDescription="Paramètres"
+            android:padding="10dp"
+            android:src="@drawable/ic_settings"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/gris_600" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!--  Barre de recherche  -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/conteneurRecherche"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="8dp"
+        android:hint="Rechercher une catégorie..."
+        app:boxBackgroundColor="@color/fond_recherche"
+        app:boxCornerRadiusBottomEnd="16dp"
+        app:boxCornerRadiusBottomStart="16dp"
+        app:boxCornerRadiusTopEnd="16dp"
+        app:boxCornerRadiusTopStart="16dp"
+        app:boxStrokeColor="@color/separateur"
+        app:boxStrokeWidth="1dp"
+        app:hintTextColor="@color/couleur_principale"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/enTete"
+        app:startIconDrawable="@drawable/ic_search"
+        app:startIconTint="@color/gris_300">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/champRecherche"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:paddingVertical="12dp"
+            android:textSize="15sp" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <!--  Grille des catégories  -->
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/grilleCategories" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginTop="12dp" android:paddingHorizontal="12dp" android:paddingBottom="16dp" android:clipToPadding="false" app:layout_constraintTop_toBottomOf="@id/conteneurRecherche" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!--  Message aucun résultat (masqué par défaut)  -->
+    <TextView android:id="@+id/texteAucunResultat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Aucune catégorie trouvée" android:textSize="15sp" android:textColor="@color/texte_secondaire" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/conteneurRecherche" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

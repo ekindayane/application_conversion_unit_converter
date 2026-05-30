@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout d'une carte catégorie dans la grille
+    Design : carte Material avec icône emoji + nom, coins arrondis, élévation légère
+ -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/carteCategorie" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="8dp" android:clickable="true" android:focusable="true" app:cardCornerRadius="16dp" app:cardElevation="4dp" app:rippleColor="@color/blanc_transparent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!--  Conteneur de l'icône pour un aspect pro  -->
+        <View
+            android:id="@+id/fondIcone"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/fond_icone_categorie"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!--  Icône emoji de la catégorie  -->
+        <TextView
+            android:id="@+id/texteIcone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="32sp"
+            app:layout_constraintBottom_toBottomOf="@id/fondIcone"
+            app:layout_constraintEnd_toEndOf="@id/fondIcone"
+            app:layout_constraintStart_toStartOf="@id/fondIcone"
+            app:layout_constraintTop_toTopOf="@id/fondIcone"
+            tools:text="📏" />
+
+        <!--  Nom de la catégorie  -->
+        <TextView
+            android:id="@+id/texteNom"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAlignment="center"
+            android:textColor="@color/blanc"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.02"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/fondIcone"
+            tools:text="Longueur" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

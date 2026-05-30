@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--  Logo UnitConverter : cercle bleu avec flèches de conversion  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="120dp" android:height="120dp" android:viewportWidth="120" android:viewportHeight="120">
+    <!--  Cercle de fond  -->
+    <path android:fillColor="#FFFFFF" android:pathData="M60,10 A50,50 0 1,1 59.99,10 Z"/>
+    <!--  Flèche gauche → droite (conversion)  -->
+    <path android:fillColor="#4A90D9" android:pathData="M30,52 L75,52 L75,46 L90,58 L75,70 L75,64 L30,64 Z"/>
+    <!--  Flèche droite → gauche (inverse)  -->
+    <path android:fillColor="#2C6FAC" android:pathData="M90,38 L45,38 L45,32 L30,44 L45,56 L45,50 L90,50 Z"/>
+</vector>

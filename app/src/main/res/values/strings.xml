@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ressources textuelles de l'application
+    Toutes les chaînes de caractères centralisées ici pour faciliter la traduction
+ -->
+<resources>
+    <!--  ── Application ────────────────────────────  -->
+    <string name="app_name">UnitConverter</string>
+    <string name="tagline">Convertir, c\'est simple</string>
+    <string name="version">Version 1.0.0</string>
+    <!--  ── Navigation ─────────────────────────────  -->
+    <string name="retour">Retour</string>
+    <string name="fermer">Fermer</string>
+    <!--  ── Accueil ─────────────────────────────────  -->
+    <string name="titre_accueil">Convertisseur</string>
+    <string name="sous_titre_accueil">Que souhaitez-vous convertir ?</string>
+    <string name="recherche_hint">Rechercher une catégorie…</string>
+    <string name="aucun_resultat">Aucune catégorie trouvée</string>
+    <!--  ── Connexion ───────────────────────────────  -->
+    <string name="titre_connexion">Connexion</string>
+    <string name="hint_email">Adresse email</string>
+    <string name="hint_mot_de_passe">Mot de passe</string>
+    <string name="bouton_connexion">SE CONNECTER</string>
+    <string name="lien_inscription">Pas encore de compte ? Créer un compte</string>
+    <string name="afficher_mdp">Afficher le mot de passe</string>
+    <string name="masquer_mdp">Masquer le mot de passe</string>
+    <!--  ── Inscription ─────────────────────────────  -->
+    <string name="titre_inscription">Créer un compte</string>
+    <string name="hint_nom">Nom complet</string>
+    <string name="hint_confirmation_mdp">Confirmer le mot de passe</string>
+    <string name="bouton_inscription">CRÉER MON COMPTE</string>
+    <string name="photo_profil">Photo de profil</string>
+    <!--  ── Conversion ─────────────────────────────  -->
+    <string name="label_valeur">VALEUR À CONVERTIR</string>
+    <string name="label_unite_source">DE</string>
+    <string name="label_unite_cible">À</string>
+    <string name="label_resultat">RÉSULTAT</string>
+    <string name="hint_valeur">0.00</string>
+    <string name="bouton_inverser">Inverser les unités</string>
+    <string name="bouton_copier">Copier le résultat</string>
+    <string name="bouton_reinitialiser">Réinitialiser</string>
+    <string name="resultat_copie">Résultat copié !</string>
+    <string name="erreur_saisie">Veuillez saisir un nombre valide</string>
+    <string name="erreur_conversion">Conversion impossible</string>
+    <!--  ── Profil ──────────────────────────────────  -->
+    <string name="titre_profil">Mon Profil</string>
+    <string name="bouton_modifier">Modifier</string>
+    <string name="bouton_sauvegarder">Sauvegarder</string>
+    <string name="hint_nouveau_mdp">Nouveau mot de passe (optionnel)</string>
+    <string name="bouton_deconnecter">Se déconnecter</string>
+    <string name="bouton_supprimer_compte">Supprimer mon compte</string>
+    <string name="dialog_deconnexion_titre">Déconnexion</string>
+    <string name="dialog_deconnexion_message">Voulez-vous vraiment vous déconnecter ?</string>
+    <string name="dialog_suppression_titre">Supprimer le compte</string>
+    <string name="dialog_suppression_message">Cette action est irréversible. Toutes vos données seront supprimées.</string>
+    <string name="confirmer">Confirmer</string>
+    <string name="annuler">Annuler</string>
+    <string name="profil_mis_a_jour">Profil mis à jour ✓</string>
+    <!--  ── Paramètres ──────────────────────────────  -->
+    <string name="titre_parametres">Paramètres</string>
+    <string name="section_apparence">APPARENCE</string>
+    <string name="section_precision">PRÉCISION</string>
+    <string name="section_a_propos">À PROPOS</string>
+    <string name="label_theme">Thème</string>
+    <string name="theme_clair">Clair</string>
+    <string name="theme_sombre">Sombre</string>
+    <string name="label_decimales">Nombre de décimales</string>
+    <string name="info_taux">Taux de change intégrés (mai 2026)</string>
+    <string name="info_categories">17 catégories · 150+ unités</string>
+    <string name="info_hors_ligne">Fonctionne 100% hors ligne</string>
+    <!--  ── Options décimales (spinner) ────────────  -->
+    <string-array name="options_decimales">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
+</resources>

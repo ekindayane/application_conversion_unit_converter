@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout de l'écran Splash
+    Design épuré : logo centré, fond dégradé, tagline en bas
+ -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/fond_degrade_splash">
+    <!--  Logo de l'application  -->
+    <ImageView android:id="@+id/imageLogo" android:layout_width="120dp" android:layout_height="120dp" android:src="@drawable/ic_logo" android:contentDescription="Logo UnitConverter" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@id/texteNomApp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintVertical_chainStyle="packed" app:layout_constraintVertical_bias="0.42"/>
+    <!--  Nom de l'application  -->
+    <TextView android:id="@+id/texteNomApp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/app_name" android:textColor="@color/blanc" android:textSize="28sp" android:textStyle="bold" android:letterSpacing="0.05" app:layout_constraintTop_toBottomOf="@id/imageLogo" app:layout_constraintBottom_toTopOf="@id/texteTagline" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!--  Tagline sous le nom  -->
+    <!--  Barre de progression en bas de l'écran  -->
+    <TextView
+        android:id="@+id/texteTagline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:letterSpacing="0.08"
+        android:text="@string/tagline"
+        android:textColor="@color/blanc_transparent"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/texteNomApp" />
+
+    <ProgressBar
+        android:id="@+id/barreChargement"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:layout_width="120dp"
+        android:layout_height="3dp"
+        android:layout_marginBottom="72dp"
+        android:indeterminate="true"
+        android:progressTint="@color/blanc"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

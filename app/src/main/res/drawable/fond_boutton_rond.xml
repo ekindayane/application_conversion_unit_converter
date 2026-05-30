@@ -1,0 +1,8 @@
+<!--  Fond circulaire pour les boutons icône (profil, paramètres, inverser)  -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#334A90D9">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#EEF4FB"/>
+        </shape>
+    </item>
+</ripple>

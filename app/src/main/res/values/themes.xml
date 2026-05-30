@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Thème principal de l'application (mode clair)
+    Basé sur Material Design 3
+ -->
+<resources>
+    <!--  Thème de base de l'application  -->
+    <style name="Theme.UnitConverter" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!--  Couleur principale (toolbar, boutons, switch)  -->
+        <item name="colorPrimary">@color/couleur_principale</item>
+        <item name="colorPrimaryVariant">@color/couleur_principale_fonce</item>
+        <!--  Couleur d'accent (FAB, sélections)  -->
+        <item name="colorSecondary">@color/couleur_secondaire</item>
+        <!--  Couleur de fond de l'application  -->
+        <item name="android:windowBackground">@color/fond_clair</item>
+        <!--  Couleur du texte sur fond principal  -->
+        <item name="android:textColorPrimary">@color/texte_principal</item>
+        <item name="android:textColorSecondary">@color/texte_secondaire</item>
+        <!--  Barre de statut  -->
+        <item name="android:statusBarColor">@color/couleur_principale</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <!--  Couleur des champs TextInput au focus  -->
+        <item name="colorControlActivated">@color/couleur_principale</item>
+    </style>
+    <!--  Thème pour le SplashScreen (plein écran sans barre d'action)  -->
+    <style name="Theme.UnitConverter.Splash" parent="Theme.UnitConverter">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@color/couleur_principale</item>
+    </style>
+</resources>

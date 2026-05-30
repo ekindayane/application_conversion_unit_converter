@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.convertisseur.unitconverterapp">
+    <!-- ── Permissions ──────────────────────────── -->
+    <!-- Accès à la galerie pour la photo de profil (Android < 13) -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" /> <!-- Accès à la galerie pour la photo de profil (Android 13+) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <application
+        android:name=".UnitConverterApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.UnitConverter">
+        <activity
+            android:name=".MainActivity2"
+            android:exported="false" />
+        <!-- ── Splash Screen ──────────────────────── -->
+        <activity
+            android:name=".ui.splash.SplashActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.UnitConverter.Splash">
+
+            <!-- Point d'entrée de l'application -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity> <!-- ── Authentification ───────────────────── -->
+        <activity
+            android:name=".ui.auth.ConnexionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.auth.InscriptionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" /> <!-- ── Accueil ────────────────────────────── -->
+        <activity
+            android:name=".ui.home.AccueilActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" /> <!-- ── Conversion ─────────────────────────── -->
+        <activity
+            android:name=".ui.conversion.ConversionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" /> <!-- ── Profil ─────────────────────────────── -->
+        <activity
+            android:name=".ui.profile.ProfilActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" /> <!-- ── Paramètres ─────────────────────────── -->
+        <activity
+            android:name=".ui.settings.ParametresActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+    </application>
+
+</manifest>

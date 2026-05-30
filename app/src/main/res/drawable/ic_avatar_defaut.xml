@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--  Avatar par défaut quand aucune photo n'est choisie  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <!--  Fond cercle gris  -->
+    <path android:fillColor="#E5E7EB" android:pathData="M48,0 A48,48 0 1,1 47.99,0 Z"/>
+    <!--  Tête  -->
+    <path android:fillColor="#9CA3AF" android:pathData="M48,20 A14,14 0 1,1 47.99,20 Z"/>
+    <!--  Corps  -->
+    <path android:fillColor="#9CA3AF" android:pathData="M16,76 C16,58 30,48 48,48 C66,48 80,58 80,76 Z"/>
+</vector>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout de l'écran des paramètres
+    Design épuré : sections séparées par des cartes Material
+ -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/fond_clair">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <!--  Toolbar  -->
+        <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:layout_width="0dp" android:layout_height="?attr/actionBarSize" android:background="@color/couleur_principale" app:titleTextColor="@color/blanc" app:navigationIcon="@drawable/ic_arrow_back" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+        <!--  Section Apparence  -->
+        <TextView android:id="@+id/labelApparence" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="20dp" android:layout_marginTop="24dp" android:text="APPARENCE" android:textSize="11sp" android:textColor="@color/texte_secondaire" android:letterSpacing="0.12" app:layout_constraintTop_toBottomOf="@id/toolbar" app:layout_constraintStart_toStartOf="parent"/>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/carteApparence" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="20dp" android:layout_marginTop="8dp" app:cardCornerRadius="16dp" app:cardElevation="3dp" app:layout_constraintTop_toBottomOf="@id/labelApparence" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+                <!--  Icône thème  -->
+                <TextView android:id="@+id/iconeTheme" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🌙" android:textSize="22sp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+                <!--  Label thème  -->
+                <TextView android:id="@+id/labelTheme" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:text="Thème" android:textSize="15sp" android:textColor="@color/texte_principal" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toEndOf="@id/iconeTheme" app:layout_constraintEnd_toStartOf="@id/switchTheme" app:layout_constraintBottom_toTopOf="@id/texteEtatTheme"/>
+                <!--  Sous-label état du thème  -->
+                <TextView android:id="@+id/texteEtatTheme" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:text="Clair" android:textSize="12sp" android:textColor="@color/texte_secondaire" app:layout_constraintTop_toBottomOf="@id/labelTheme" app:layout_constraintStart_toEndOf="@id/iconeTheme" app:layout_constraintEnd_toStartOf="@id/switchTheme" app:layout_constraintBottom_toBottomOf="parent"/>
+                <!--  Switch thème  -->
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/switchTheme" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!--  Section Précision  -->
+        <TextView android:id="@+id/labelPrecision" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="20dp" android:layout_marginTop="24dp" android:text="PRÉCISION" android:textSize="11sp" android:textColor="@color/texte_secondaire" android:letterSpacing="0.12" app:layout_constraintTop_toBottomOf="@id/carteApparence" app:layout_constraintStart_toStartOf="parent"/>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/cartePrecision" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="20dp" android:layout_marginTop="8dp" app:cardCornerRadius="16dp" app:cardElevation="3dp" app:layout_constraintTop_toBottomOf="@id/labelPrecision" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+                <!--  Icône décimales  -->
+                <TextView android:id="@+id/iconeDecimales" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔢" android:textSize="22sp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+                <!--  Label décimales  -->
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:text="Nombre de décimales" android:textSize="15sp" android:textColor="@color/texte_principal" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/iconeDecimales" app:layout_constraintEnd_toStartOf="@id/spinnerDecimales"/>
+                <!--  Spinner choix décimales (0 à 8)  -->
+                <Spinner android:id="@+id/spinnerDecimales" android:layout_width="80dp" android:layout_height="40dp" android:entries="@array/options_decimales" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!--  Section À propos  -->
+        <TextView android:id="@+id/labelAPropos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="20dp" android:layout_marginTop="24dp" android:text="À PROPOS" android:textSize="11sp" android:textColor="@color/texte_secondaire" android:letterSpacing="0.12" app:layout_constraintTop_toBottomOf="@id/cartePrecision" app:layout_constraintStart_toStartOf="parent"/>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/carteAPropos" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="20dp" android:layout_marginTop="8dp" android:layout_marginBottom="32dp" app:cardCornerRadius="16dp" app:cardElevation="3dp" app:layout_constraintTop_toBottomOf="@id/labelAPropos" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <!--  Version  -->
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Version 1.0.0" android:textSize="14sp" android:textColor="@color/texte_principal" android:paddingVertical="8dp"/>
+                <!--  Séparateur  -->
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/separateur" android:layout_marginVertical="4dp"/>
+                <!--  Devises  -->
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/info_taux" android:textSize="13sp" android:textColor="@color/texte_secondaire" android:paddingVertical="8dp"/>
+                <!--  Séparateur  -->
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/separateur" android:layout_marginVertical="4dp"/>
+                <!--  Catégories  -->
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/info_categories" android:textSize="13sp" android:textColor="@color/texte_secondaire" android:paddingVertical="8dp"/>
+                <!--  Séparateur  -->
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/separateur" android:layout_marginVertical="4dp"/>
+                <!--  Hors ligne  -->
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/info_hors_ligne" android:textSize="13sp" android:textColor="@color/texte_secondaire" android:paddingVertical="8dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Palette de couleurs de l'application
+    Design épuré, contrastes accessibles, support thème clair et sombre
+ -->
+<resources>
+    <!--  ── Couleurs principales ───────────────────  -->
+    <color name="couleur_principale">#4A90D9</color>
+    <!--  Bleu principal  -->
+    <color name="couleur_principale_fonce">#2C6FAC</color>
+    <!--  Bleu foncé (pressed)  -->
+    <color name="couleur_secondaire">#FF6B6B</color>
+    <!--  Accent rouge-orangé  -->
+
+    <!--  ── Couleurs Thème Sombre (Style WhatsApp) ──  -->
+    <color name="fond_sombre">#0b141a</color>
+    <color name="fond_sombre_surface">#111b21</color>
+    <color name="fond_sombre_carte">#202c33</color>
+    <color name="texte_sombre_principal">#e9edef</color>
+    <color name="texte_sombre_secondaire">#8696a0</color>
+    <color name="couleur_donnees">#2C3E50</color>
+    <color name="couleur_donnees_transparent">#CC2C3E50</color>
+    <!--  ── Textes ─────────────────────────────────  -->
+    <color name="texte_principal">#1A1A2E</color>
+    <!--  Quasi-noir  -->
+    <color name="texte_secondaire">#6B7280</color>
+    <!--  Gris moyen  -->
+    <!--  ── Fonds ──────────────────────────────────  -->
+    <color name="fond_clair">#F8FAFC</color>
+    <!--  Fond gris bleu très clair (moderne)  -->
+    <color name="fond_carte">#FFFFFF</color>
+    <!--  Fond des cartes  -->
+
+    <!--  ── Nuances de Gris ────────────────────────  -->
+    <color name="gris_100">#F1F5F9</color>
+    <color name="gris_200">#E2E8F0</color>
+    <color name="gris_300">#CBD5E1</color>
+    <color name="gris_600">#475569</color>
+    <color name="gris_800">#1E293B</color>
+    <!--  ── Blancs ─────────────────────────────────  -->
+    <color name="blanc">#FFFFFF</color>
+    <color name="blanc_transparent">#B3FFFFFF</color>
+    <!--  Blanc à 70% opacité  -->
+    <!--  ── États et alertes ───────────────────────  -->
+    <color name="rouge_erreur">#E53935</color>
+    <!--  Rouge erreur  -->
+    <color name="vert_succes">#43A047</color>
+    <!--  Vert succès  -->
+    <!--  ── Divers ─────────────────────────────────  -->
+    <color name="separateur">#E5E7EB</color>
+    <!--  Séparateur gris clair  -->
+    <color name="transparent">#00000000</color>
+    <!--  Totalement transparent  -->
+    <!--  ── Couleurs des catégories ────────────────  -->
+    <color name="cat_longueur">#4A90D9</color>
+    <color name="cat_masse">#E67E22</color>
+    <color name="cat_temperature">#E74C3C</color>
+    <color name="cat_volume">#1ABC9C</color>
+    <color name="cat_vitesse">#9B59B6</color>
+    <color name="cat_devises">#F1C40F</color>
+    <color name="cat_surface">#27AE60</color>
+    <color name="cat_temps">#2980B9</color>
+    <color name="cat_energie">#F39C12</color>
+    <color name="cat_pression">#7F8C8D</color>
+    <color name="cat_puissance">#D35400</color>
+    <color name="cat_donnees">#2C3E50</color>
+    <color name="cat_angle">#8E44AD</color>
+    <color name="cat_frequence">#16A085</color>
+    <color name="cat_carburant">#C0392B</color>
+    <color name="cat_mole">#0097A7</color>
+    <color name="cat_decibel">#6C3483</color>
+
+    <!--  Couleurs dynamiques pour thèmes  -->
+    <color name="fond_recherche">#FFFFFF</color>
+</resources>

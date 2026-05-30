@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout de l'écran de conversion
+    Design épuré : toolbar, saisie, deux dropdowns, résultat en bas
+ -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/fond_clair">
+    <!--  Header décoratif avec gradient  -->
+    <View
+        android:id="@+id/headerDecoratif"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:background="@drawable/fond_header_conversion"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!--  Toolbar transparente  -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/transparent"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/blanc"
+        app:titleTextColor="@color/blanc"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!--  Titre de la catégorie au dessus de la carte  -->
+    <TextView
+        android:id="@+id/titreCategorieHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/blanc"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="Longueur" />
+
+    <!--  Carte principale contenant le formulaire de conversion  -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/carteConversion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="24dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="12dp"
+        app:cardBackgroundColor="@color/blanc"
+        app:layout_constraintTop_toBottomOf="@id/titreCategorieHeader"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp">
+
+            <!--  Label "Valeur à convertir"  -->
+            <TextView
+                android:id="@+id/labelValeur"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_valeur"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/texte_secondaire"
+                android:letterSpacing="0.1"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"/>
+
+            <!--  Champ de saisie de la valeur numérique  -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/conteneurValeur"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:boxCornerRadiusTopStart="16dp"
+                app:boxCornerRadiusTopEnd="16dp"
+                app:boxCornerRadiusBottomStart="16dp"
+                app:boxCornerRadiusBottomEnd="16dp"
+                app:hintEnabled="false"
+                app:layout_constraintTop_toBottomOf="@id/labelValeur"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/champValeur"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:hint="@string/hint_valeur"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/texte_principal"
+                    android:background="@color/transparent"
+                    android:imeOptions="actionDone"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!--  Section Unités  -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                app:layout_constraintTop_toBottomOf="@id/conteneurValeur">
+
+                <!--  Dropdown unité source  -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_unite_source"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/texte_secondaire"
+                        android:letterSpacing="0.1"
+                        android:layout_marginBottom="4dp"/>
+                    <Spinner
+                        android:id="@+id/dropdownSource"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/fond_spinner"
+                        android:paddingHorizontal="12dp"/>
+                </LinearLayout>
+
+                <!--  Bouton inverser les unités ⇅  -->
+                <ImageButton
+                    android:id="@+id/boutonInverser"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_marginTop="16dp"
+                    android:src="@drawable/ic_swap"
+                    android:background="@drawable/fond_boutton_rond"
+                    android:contentDescription="Inverser les unités"
+                    android:padding="12dp"
+                    app:tint="@color/couleur_principale"/>
+
+                <!--  Dropdown unité cible  -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_unite_cible"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/texte_secondaire"
+                        android:letterSpacing="0.1"
+                        android:layout_marginBottom="4dp"/>
+                    <Spinner
+                        android:id="@+id/dropdownCible"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:background="@drawable/fond_spinner"
+                        android:paddingHorizontal="12dp"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!--  Carte résultat  -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/carteResultat"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="24dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="@color/couleur_principale"
+        app:layout_constraintTop_toBottomOf="@id/carteConversion"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp">
+
+            <!--  Label résultat  -->
+            <TextView
+                android:id="@+id/labelResultat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_resultat"
+                android:textColor="#B3FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!--  Valeur du résultat  -->
+            <LinearLayout
+                android:id="@+id/conteneurTexteResultat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="vertical"
+                app:layout_constraintTop_toBottomOf="@id/labelResultat"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/boutonCopier">
+
+                <TextView
+                    android:id="@+id/texteResultat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0.00"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/blanc"
+                    android:includeFontPadding="false"
+                    android:paddingVertical="4dp" />
+
+                <TextView
+                    android:id="@+id/texteSymboleCible"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#CCFFFFFF"
+                    tools:text="kilomètres" />
+            </LinearLayout>
+
+            <!--  Bouton copier le résultat  -->
+            <ImageButton
+                android:id="@+id/boutonCopier"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/ic_copy"
+                android:background="@drawable/fond_icone_categorie"
+                android:contentDescription="Copier le résultat"
+                android:visibility="visible"
+                app:tint="@color/blanc"
+                app:layout_constraintTop_toTopOf="@id/conteneurTexteResultat"
+                app:layout_constraintBottom_toBottomOf="@id/conteneurTexteResultat"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <!--  Message d'erreur (masqué par défaut)  -->
+    <TextView android:id="@+id/texteErreur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="@color/rouge_erreur" android:textSize="13sp" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/carteResultat" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+    <!--  Bouton réinitialiser  -->
+    <com.google.android.material.button.MaterialButton android:id="@+id/boutonReinitialiser" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="Réinitialiser" app:cornerRadius="12dp" app:layout_constraintTop_toBottomOf="@id/texteErreur" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

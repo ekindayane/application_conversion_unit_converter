@@ -1,0 +1,4 @@
+<!--  Fond dégradé bleu pour le Splash Screen  -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:startColor="#2C6FAC" android:endColor="#4A90D9" android:angle="135" android:type="linear"/>
+</shape>

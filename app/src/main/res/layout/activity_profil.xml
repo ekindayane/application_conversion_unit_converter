@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout de l'écran profil
+    Design épuré : photo en haut, champs modifiables, actions en bas
+ -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/fond_clair" android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <!--  Toolbar  -->
+        <androidx.appcompat.widget.Toolbar android:id="@+id/toolbar" android:layout_width="0dp" android:layout_height="?attr/actionBarSize" android:background="@color/couleur_principale" app:titleTextColor="@color/blanc" app:navigationIcon="@drawable/ic_arrow_back" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+        <!--  Barre de chargement  -->
+        <ProgressBar android:id="@+id/barreChargement" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" app:layout_constraintTop_toBottomOf="@id/toolbar" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+        <!--  Zone photo de profil (cliquable en mode édition)  -->
+        <FrameLayout android:id="@+id/conteneurPhoto" android:layout_width="100dp" android:layout_height="100dp" android:layout_marginTop="28dp" app:layout_constraintTop_toBottomOf="@id/barreChargement" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+            <!--  Photo de profil circulaire  -->
+            <ImageView android:id="@+id/imagePhoto" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_avatar_defaut" android:scaleType="centerCrop" android:background="@drawable/fond_cercle_photo" android:clickable="true" android:focusable="true" android:contentDescription="Photo de profil"/>
+        </FrameLayout>
+        <!--  Carte informations du profil  -->
+        <com.google.android.material.card.MaterialCardView android:id="@+id/carteInfos" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="20dp" android:layout_marginTop="20dp" app:cardCornerRadius="16dp" app:cardElevation="4dp" app:layout_constraintTop_toBottomOf="@id/conteneurPhoto" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="20dp">
+                <!--  Champ Nom  -->
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/conteneurNom" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_height="wrap_content" android:hint="Nom complet" app:startIconDrawable="@drawable/ic_person" app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/texteNom"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="false"
+                        android:inputType="textPersonName" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <!--  Champ Email  -->
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/conteneurEmail" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Adresse email" app:startIconDrawable="@drawable/ic_email" app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp" app:layout_constraintTop_toBottomOf="@id/conteneurNom" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/texteEmail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="false"
+                        android:inputType="textEmailAddress" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <!--  Champ nouveau mot de passe (masqué par défaut)  -->
+                <!--  ⚠️ L'id "champNouveauMdp" est sur le TextInputLayout ET le EditText
+                                     ProfilActivity utilise liaison.champNouveauMdp via ViewBinding  -->
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/conteneurNouveauMdp" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:hint="Nouveau mot de passe (optionnel)" android:visibility="gone" app:startIconDrawable="@drawable/ic_lock" app:passwordToggleEnabled="true" app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp" app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp" app:layout_constraintTop_toBottomOf="@id/conteneurEmail" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
+                    <!--  Id champNouveauMdp sur le EditText — référencé dans ProfilActivity  -->
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/champNouveauMdp" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <!--  Bouton Modifier / Sauvegarder  -->
+                <com.google.android.material.button.MaterialButton android:id="@+id/boutonEditer" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginTop="20dp" android:text="Modifier" app:cornerRadius="12dp" app:layout_constraintTop_toBottomOf="@id/conteneurNouveauMdp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <!--  Bouton Déconnexion  -->
+        <com.google.android.material.button.MaterialButton android:id="@+id/boutonDeconnecter" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginHorizontal="20dp" android:layout_marginTop="20dp" android:text="@string/bouton_deconnecter" app:cornerRadius="12dp" app:strokeColor="@color/couleur_principale" app:layout_constraintTop_toBottomOf="@id/carteInfos" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"/>
+        <!--  Bouton Supprimer le compte  -->
+        <com.google.android.material.button.MaterialButton android:id="@+id/boutonSupprimerCompte" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginHorizontal="20dp" android:layout_marginTop="8dp" android:layout_marginBottom="32dp" android:text="@string/bouton_supprimer_compte" android:textColor="@color/rouge_erreur" app:layout_constraintTop_toBottomOf="@id/boutonDeconnecter" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

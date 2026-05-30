@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Thème sombre de l'application (mode nuit)
+    Activé automatiquement si l'utilisateur choisit le thème sombre dans les paramètres
+ -->
+<resources>
+    <style name="Theme.UnitConverter" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!--  Couleur principale  -->
+        <item name="colorPrimary">@color/couleur_principale</item>
+        <item name="colorPrimaryVariant">@color/fond_sombre_surface</item>
+        <item name="colorSecondary">@color/couleur_secondaire</item>
+        <!--  Fond sombre style WhatsApp  -->
+        <item name="android:windowBackground">@color/fond_sombre</item>
+        <!--  Textes adaptés  -->
+        <item name="android:textColorPrimary">@color/texte_sombre_principal</item>
+        <item name="android:textColorSecondary">@color/texte_sombre_secondaire</item>
+        <!--  Barre de statut  -->
+        <item name="android:statusBarColor">@color/fond_sombre_surface</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!--  Couleur des surfaces (cartes, etc.)  -->
+        <item name="colorSurface">@color/fond_sombre_surface</item>
+        <item name="android:colorBackground">@color/fond_sombre</item>
+
+        <!--  Couleur des champs TextInput au focus  -->
+        <item name="colorControlActivated">@color/couleur_principale</item>
+    </style>
+</resources>
